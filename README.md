@@ -123,3 +123,40 @@
 
 </body>
 </html>
+
+<script>
+const GOOGLE_SHEETS_URL = "TU_URL_DE_APPS_SCRIPT";
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const formulario = document.querySelector("form");
+
+    if (!formulario) {
+        console.error("No se encontró ningún formulario.");
+        return;
+    }
+
+    formulario.addEventListener("submit", function (e) {
+
+        e.preventDefault();
+
+        const datos = new FormData(formulario);
+        const objeto = {};
+
+        datos.forEach((valor, campo) => {
+            objeto[campo] = valor;
+        });
+
+        fetch(GOOGLE_SHEETS_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(objeto)
+        });
+
+    });
+
+});
+</script>
